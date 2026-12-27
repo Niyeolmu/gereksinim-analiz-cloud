@@ -1,0 +1,10 @@
+1. Sistem, kayıtlı öğrencilerin aynı anda en fazla 5 adet kitap ödünç almasına izin vermelidir.
+2. Ödünç alınan her kitabın standart iade süresi 14 takvim günü olarak tanımlanmalıdır.
+3. Kitap arama sorguları, 50.000 kayıtlı veri tabanında 100 eşzamanlı kullanıcı altında 2 saniyenin altında sonuç döndürmelidir.
+4. Kullanıcı parolaları veri tabanında Argon2id algoritması ile özetlenerek saklanmalıdır.
+5. İstemci ile sunucu arasındaki tüm veri iletişimi TLS 1.3 protokolü üzerinden gerçekleştirilmelidir.
+6. İade tarihini geçen her kitap için sistem, geciken gün başına 5 TL ceza tutarını otomatik olarak hesaplamalıdır.
+7. Sistemin planlı bakım pencereleri dışındaki yıllık erişilebilirlik oranı en az %99,5 olmalıdır.
+8. Kütüphane yöneticileri, ISBN numarası ile yeni kitap kaydını en fazla 3 ekran adımında tamamlayabilmelidir.
+9. Sistem, tüm ödünç alma ve iade işlemlerini kullanıcı kimliği ve zaman damgası ile birlikte 365 gün boyunca denetim günlüğünde tutmalıdır.
+10. İade tarihinden 24 saat önce ilgili öğrencinin kurumsal e-posta adresine otomatik hatırlatma iletisi gönderilmelidir.

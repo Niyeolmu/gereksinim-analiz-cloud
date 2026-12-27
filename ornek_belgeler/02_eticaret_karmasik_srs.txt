@@ -1,0 +1,20 @@
+1. Ürün listeleme sayfası tüm cihazlarda hızlı bir şekilde açılmalıdır.
+2. Ödeme onay isteği banka servisinden en fazla 2 saniye içinde yanıt almalıdır.
+3. Ödeme işlemi en geç 8 saniye içerisinde tamamlanmalıdır.
+4. Alışveriş sepeti ekranı modern, sade ve kullanıcı dostu bir tasarıma sahip olmalıdır.
+5. Stok adedi 0 olan ürünler için "Sepete Ekle" butonu devre dışı bırakılmalıdır.
+6. Kayıtlı olmayan kullanıcılar sisteme üye olmadan sipariş verememelidir.
+7. Misafir kullanıcılar üyelik oluşturmadan doğrudan sipariş verebilmelidir.
+8. Müşterilerin kredi kartı ve adres bilgileri güvenli biçimde saklanmalıdır.
+9. Sipariş onaylandığında fatura PDF formatında oluşturulup müşterinin e-posta adresine iletilmelidir.
+10. Müşteriler teslim edilen ürünleri en fazla 14 gün içinde iade edebilmelidir.
+11. Standart ürün iade talepleri teslim tarihinden itibaren 30 gün boyunca kabul edilmelidir.
+12. Sipariş ve kargo durum bildirimleri yalnızca SMS aracılığıyla müşteriye iletilmelidir.
+13. Müşteri destek talepleri makul bir sürede ve yeterli kaliteyle yanıtlanmalıdır.
+14. Satıcılar kendi ürünlerine yazılan müşteri yorumlarını hiçbir koşulda silememelidir.
+15. Satıcılar uygunsuz buldukları ürün yorumlarını panel üzerinden silebilmelidir.
+16. Bir sepette aynı anda birden fazla indirim kuponu kullanılamaz.
+17. Arama motoru mümkün olduğunca alakalı sonuçları üst sıralarda göstermelidir.
+18. Gizlilik politikası gereği kayıt ve sipariş aşamasında kullanıcıdan telefon numarası kesinlikle istenmemelidir.
+19. VIP üyeler tek bir siparişte en az iki farklı indirim kuponunu birleştirerek kullanabilmelidir.
+20. Sistem, sepet tutarı 500 TL ve üzeri olan yurt içi siparişlerde kargo ücretini 0 TL olarak uygulamalıdır.

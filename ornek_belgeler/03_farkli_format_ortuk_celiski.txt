@@ -1,0 +1,10 @@
+FR-01: Saha bakım uygulaması, internet bağlantısı olmayan bölgelerde tamamen çevrimdışı olarak çalışabilmelidir.
+FR-02: Her arıza kaydı oluşturulmadan önce merkezi sunucudan gerçek zamanlı yetki doğrulaması zorunlu olarak yapılmalıdır.
+FR-03: Kullanıcılar sisteme tamamen anonim olarak, hiçbir kimlik bilgisi paylaşmadan giriş yapabilmelidir.
+FR-04: Sistem, oturum açan her kullanıcının T.C. kimlik numarasını ve personel sicil kodunu doğrulayarak kişisel profil oluşturmalıdır.
+NFR-01: Veri gizliliği gereği kullanıcı işlem kayıtları oturum kapandığı anda kalıcı olarak silinmeli ve sunucuda hiçbir denetim günlüğü tutulmamalıdır.
+NFR-02: Mevzuat gereği tüm kullanıcı işlemleri geriye dönük 5 yıl boyunca merkezi sunucuda değiştirilemez biçimde arşivlenmelidir.
+NFR-03: Mobil uygulama düşük pil tüketimi ile yüksek performans sunmalı ve arayüzü sezgisel olmalıdır.
+- Uygulama cihazda toplam en fazla 100 MB depolama alanı kullanmalıdır.
+- Çevrimdışı harita paketi ilk kurulumda en az 2 GB boyutunda harita verisini cihaz belleğine indirmelidir.
+- Saha raporları mümkün olduğunca kısa sürede ve uygun formatta dışa aktarılmalıdır.
