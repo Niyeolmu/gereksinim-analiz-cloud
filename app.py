@@ -24,7 +24,7 @@ GEMINI_MODEL_LISTESI = [
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
 ]
-GEMINI_ZAMAN_ASIMI_SN = 20
+GEMINI_ZAMAN_ASIMI_SN = 45
 
 ORNEK_METIN = """1. Sistem kullanıcı girişini hızlı bir şekilde gerçekleştirmelidir.
 2. Uygulama kullanıcı verilerini güvenli biçimde saklamalıdır.
