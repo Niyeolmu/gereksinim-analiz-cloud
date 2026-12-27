@@ -1,0 +1,8 @@
+1. Sistem kullanıcı girişini hızlı bir şekilde gerçekleştirmelidir.
+2. Uygulama güvenli çalışmalı ve kullanıcı verilerini korumalıdır.
+3. Arayüz kolay kullanılmalı, yeni kullanıcılar zorlanmamalıdır.
+4. Sistem arama sonuçlarını en fazla 2 saniye içinde göstermelidir.
+5. Arama sorguları en geç 5 saniye içerisinde yanıtlanmalıdır.
+6. Kullanıcılar sisteme şifre girmeden erişememelidir.
+7. Misafir kullanıcılar şifre girmeden sisteme erişebilmelidir.
+8. Sistem mümkün olduğunca kısa sürede yedekleme yapmalıdır.
