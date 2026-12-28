@@ -1,63 +1,59 @@
-# Gereksinim Analiz Stüdyosu
+# Gereksinim Belirsizlik ve Çelişki Analizi (Bulut Sürümü)
 
-Yazılım gereksinim belgelerindeki (SRS) **belirsiz/ölçülemez ifadeleri** ve **mantıksal/sayısal çelişkileri** IEEE 830 ile ISO/IEC/IEEE 29148 standartlarına dayalı olarak tespit eden hibrit NLP + LLM denetim uygulamasıdır.
+IEEE 830 ve ISO/IEC/IEEE 29148 standartlarına dayalı, **Streamlit Community Cloud** üzerinde doğrudan tarayıcıdan çalışmak üzere yapılandırılmış hibrit NLP ve Google Gemini LLM gereksinim denetim aracı.
 
-## Temel Özellikler
+## Bulut Mimarisi ve Çalışma Mantığı
 
-- **Çoklu Belge Desteği:** `.pdf` (metin katmanı), `.docx` (paragraf ve tablolar) ve `.txt` (UTF-8 / Windows-1254) belgelerini okur veya doğrudan metin girişi alır.
-- **1. Katman — Kural Tabanlı NLP & TF-IDF Motoru (Çevrimdışı):**
-  - Performans, öznel kalite, güvenlik, kapsam ve zayıf yüklem kategorilerinde ölçülemez ifadeleri yakalar.
-  - Karakter n-gram TF-IDF kosinüs benzerliğiyle sayısal eşik, olumluluk/olumsuzluk ve zıt kavram çakışmalarını tespit eder.
-- **2. Katman — Hibrit LLM Anlamsal Denetim (Ollama Yerel + Gemini API):**
-  - 1. katman NLP bulgularını ön tarama girdisi olarak alır, örtük mantıksal çelişkileri yakalar ve her belirsiz madde için ölçülebilir yeniden yazım önerir.
-  - Veri gizliliği için yerel **Ollama** (`qwen2.5:7b`) veya isteğe bağlı bulut **Gemini API** üzerinden çalışabilir.
-- **Raporlama:** Analiz sonuçlarını tek tıkla **Word (`.docx`)** ve **CSV (`.csv`)** formatında dışa aktarır.
+Bu depo, yerel kurulum veya GPU gereksinimi olmadan web üzerinden erişilebilecek şekilde tasarlanmıştır:
 
-## Kurulum ve Çalıştırma
+* **1. Katman — Anında NLP + TF-IDF Denetimi:** Herhangi bir API anahtarı girilmeden dahi sunucu üzerinde çalışır; ölçülemez ifadeleri ve sayısal eşik ya da izin/yasak çelişki adaylarını listeler.
+* **2. Katman — Google Gemini API Anlamsal Denetimi:** Sağ üstteki **Yapay Zeka Yapılandırması** menüsünden girilen Gemini API anahtarı (veya Streamlit Cloud *Secrets* tanımı) ile ortak kelime içermeyen **örtük mantıksal çelişkileri** tespit eder ve her belirsiz madde için ölçülebilir yeniden yazım önerisi üretir.
+* **Otomatik Model Yedekleme:** Seçili Gemini modelinin yoğunluk nedeniyle zaman aşımına uğraması durumunda analiz otomatik olarak yedek Gemini modeline devredilir.
 
-### 1. Kütüphaneleri Kurun
-Proje klasöründe terminal açıp şu komutu çalıştırın:
+## Web Arayüzü Üzerinden Kullanım
+
+1. Uygulamayı tarayıcıda açın.
+2. Yapay zeka destekli derin analiz için sağ üstteki **Yapay Zeka Yapılandırması** butonuna tıklayın ve [Google AI Studio](https://aistudio.google.com) üzerinden aldığınız **Gemini API Anahtarını** girin *(anahtar sunucuya kaydedilmez, yalnızca mevcut tarayıcı oturumunda tutulur)*.
+3. **Belge Yükle** sekmesinden `.pdf`, `.docx` veya `.txt` formatında bir gereksinim belgesi yükleyin ya da **Doğrudan Metin Girişi** sekmesine maddeleri yapıştırın.
+4. **Analizi Başlat** butonuna tıklayın; inceleme tamamlandığında sonuçları **Word (`.docx`)** veya **CSV (`.csv`)** formatında indirin.
+
+## Streamlit Community Cloud Yayın ve Secrets Ayarı
+
+Depoyu kendi Streamlit Community Cloud hesabınızda yayınlamak için:
+
+1. **Main file path** olarak `app.py` dosyasını seçin.
+2. Paket kurulumları `requirements.txt` üzerinden otomatik tamamlanır.
+3. Kullanıcıların her oturumda anahtar girmesine gerek kalmadan Gemini analizini varsayılan olarak aktif tutmak isterseniz uygulama panelindeki **Settings → Secrets** bölümüne aşağıdaki tanımı ekleyin:
+
+```toml
+GEMINI_API_KEY = "AIza..."
+```
+
+## Bulut Deposu Dizin Yapısı
+
+```text
+gereksinim_analiz_cloud/
+├── app.py                      # Bulut uyumlu Streamlit arayüzü ve Gemini yönlendiricisi
+├── requirements.txt            # Bulut ortamı Python bağımlılıkları
+├── README.md                   # Bulut kullanım ve dağıtım dokümantasyonu
+├── src/
+│   ├── file_reader.py          # PDF, DOCX ve TXT metin çıkarma modülü
+│   ├── text_splitter.py        # Türkçe kısaltma korumalı gereksinim ayrıştırıcı
+│   ├── ambiguity_detector.py   # IEEE 830 / ISO 29148 kural tabanlı belirsizlik tarayıcı
+│   ├── conflict_detector.py    # TF-IDF ve kural tabanlı çelişki adayı motoru
+│   ├── llm_analyzer.py         # Google Gemini API anlamsal analiz motoru
+│   └── report_exporter.py      # DOCX ve CSV rapor oluşturucu
+└── ornek_belgeler/
+    ├── 01_temiz_srs.txt
+    ├── 02_eticaret_karmasik_srs.txt
+    ├── 03_farkli_format_ortuk_celiski.txt
+    ├── test_srs.docx
+    └── test_srs.pdf
+```
+
+## Depoyu Yerelde Çalıştırmak İsterseniz
 
 ```bash
 pip install -r requirements.txt
-```
-
-### 2. Uygulamayı Başlatın
-- **Windows (Tek Tık):** Klasördeki `baslat.bat` dosyasına çift tıklayın.
-- **Terminalden (Tüm Platformlar):**
-  ```bash
-  streamlit run app.py
-  ```
-
-> **Not:** Hiçbir LLM veya API anahtarı yapılandırılmasa dahi 1. katman (NLP + TF-IDF) belirsizlik ve çelişki motoru tamamen yerel ve çevrimdışı olarak çalışır.
-
-## Yapay Zeka (LLM) Yapılandırması
-
-Sağ üstteki **Yapay Zeka Yapılandırması** menüsünden iki sağlayıcıdan biri seçilebilir:
-
-1. **Ollama (Yerel — Varsayılan):**
-   - [ollama.com](https://ollama.com) üzerinden Ollama'yı kurun.
-   - Terminalde modeli indirin:
-     ```bash
-     ollama pull qwen2.5:7b
-     ```
-   - Ollama çalışırken uygulama yerel sunucuyu (`http://localhost:11434`) otomatik algılar.
-2. **Gemini API (Bulut — İsteğe Bağlı):**
-   - Sağlayıcıyı **Gemini API (Bulut)** seçip API anahtarınızı girebilirsiniz (anahtar yalnızca aktif tarayıcı oturumunda tutulur).
-
-## Proje Yapısı
-
-```text
-gereksinim_analiz/
-├── app.py                     # Streamlit arayüzü ve analiz akışı
-├── baslat.bat                 # Windows tek tıkla başlatıcı
-├── requirements.txt           # Python bağımlılıkları
-├── README.md                  # Kurulum ve kullanım kılavuzu
-└── src/
-    ├── file_reader.py         # PDF / DOCX / TXT metin çıkarıcı
-    ├── text_splitter.py       # Gereksinim maddesi ayrıştırıcı
-    ├── ambiguity_detector.py  # Kural tabanlı belirsizlik tarayıcı
-    ├── conflict_detector.py   # TF-IDF tabanlı çelişki adayı motoru
-    ├── llm_analyzer.py        # Hibrit Ollama & Gemini analiz modülü
-    └── report_exporter.py     # DOCX ve CSV rapor oluşturucu
+streamlit run app.py
 ```
