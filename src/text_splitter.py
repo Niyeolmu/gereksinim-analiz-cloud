@@ -9,6 +9,35 @@ class Requirement:
     text: str
 
 
+_DOT_PLACEHOLDER = "\uE000"
+
+_KISALTMALAR = (
+    "vb", "vs", "vd", "ör", "örn", "bkz", "mad", "md", "no", "syf", "sf",
+    "dr", "prof", "doç", "yrd", "av", "müh", "ltd", "şti", "inc", "corp",
+    "sn", "dk", "sa", "yy", "yakl", "maks", "min", "ort",
+)
+_KISALTMA_RE = re.compile(
+    r"\b(?:" + "|".join(_KISALTMALAR) + r")\.(?=\s)",
+    flags=re.IGNORECASE | re.UNICODE,
+)
+_NOKTALI_KISALTMA_RE = re.compile(
+    r"\b(?:[A-Za-zÇĞİÖŞÜçğıöşü]\.){2,}(?=\s)",
+    flags=re.UNICODE,
+)
+_SIRA_SAYI_RE = re.compile(
+    r"\b(\d+)\.(?=\s+[a-zçğıöşü])",
+    flags=re.UNICODE,
+)
+
+
+def _protect_abbreviations(text: str) -> str:
+    """Cümle bölme öncesinde Türkçe kısaltma ve sıra sayılarındaki noktaları korur."""
+    text = _NOKTALI_KISALTMA_RE.sub(lambda m: m.group(0).replace(".", _DOT_PLACEHOLDER), text)
+    text = _KISALTMA_RE.sub(lambda m: m.group(0).replace(".", _DOT_PLACEHOLDER), text)
+    text = _SIRA_SAYI_RE.sub(lambda m: f"{m.group(1)}{_DOT_PLACEHOLDER}", text)
+    return text
+
+
 def split_into_requirements(raw_text: str) -> list[Requirement]:
     """Ham belge metnini temizler ve numaralı gereksinim listesine böler."""
     requirements = []
@@ -29,11 +58,12 @@ def split_into_requirements(raw_text: str) -> list[Requirement]:
         if len(cleaned.split()) < 3:
             continue
 
-        # Tek satırda birden fazla cümle varsa nokta/soru/ünlem sonrası böl
-        sentences = re.split(r"(?<=[.!?])\s+", cleaned)
+        # Kısaltmaları koru; tek satırda birden fazla cümle varsa yalnızca gerçek cümle sonundan böl
+        protected = _protect_abbreviations(cleaned)
+        sentences = re.split(r"(?:(?<=[!?])\s+|(?<=\.)\s+(?=[A-ZÇĞİÖŞÜ0-9\"'«(]))", protected)
 
         for sentence in sentences:
-            sentence = sentence.strip()
+            sentence = sentence.replace(_DOT_PLACEHOLDER, ".").strip()
             if len(sentence.split()) < 3:
                 continue
 

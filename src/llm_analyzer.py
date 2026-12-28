@@ -174,6 +174,7 @@ Gereksinimleri incele, kısa ve öz akademik Türkçe ile JSON üret:
 1. `ambiguities`: Yalnızca ölçülemez/öznel ifade geçen maddeleri al (NLP adaylarını atlama; aynı madde için TEK kayıt üret). Net sayısal/yetki kurallarını buraya EKLEME. `rewritten_requirement` öznel kelime içermeyen, olumlu ve ölçülebilir tek bir cümle olsun (süre, yüzde, adım sayısı, AES-256, TLS 1.3 vb.).
 2. `conflicts`: Sayısal eşik, yetki/rol ve kapsam/mantıksal çelişkileri (örtük olanlar dahil) bildir.
 3. Tüm gerekçe ve öneriler tek kısa cümle, `general_summary` en fazla 2 cümle olsun.
+4. Belgede belirsizlik veya çelişki yoksa `ambiguities` ve/veya `conflicts` listelerini boş (`[]`) döndür; sayısal ve net maddelerden zorla bulgu üretme.
 
 GEREKSİNİMLER:
 {formatted_reqs}{nlp_hints}
